@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Between the Bamboo | Philippine Living Heritage: Tinikling</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            linen: '#FAF7F0',
+            linenDark: '#F1ECE0',
+            bamboo: {
+              900: '#143324',
+              800: '#1F4D36',
+              700: '#2E6B4E',
+              100: '#E5EFE9',
+            },
+            terracotta: {
+              700: '#9A3F25',
+              600: '#B85032',
+              100: '#F8E7E2',
+            },
+            palay: {
+              600: '#B8801A',
+              500: '#D99B26',
+              100: '#FBF1DC',
+            },
+            charcoal: '#1E2421',
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            serif: ['"Lora"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF7F0;
+      color: #1E2421;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .page-section {
+      display: none;
+      animation: fadeSlideIn 0.35s ease-out forwards;
+    }
+    .page-section.active {
+      display: block;
+    }
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .pole-bar {
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.14s ease;
+    }
+    .pole-closed-top {
+      transform: translateY(12px);
+      background-color: #B85032 !important;
+    }
+    .pole-closed-bottom {
+      transform: translateY(-12px);
+      background-color: #B85032 !important;
+    }
+    .pole-open-top {
+      transform: translateY(-8px);
+    }
+    .pole-open-bottom {
+      transform: translateY(8px);
+    }
+
+    .apa-reference {
+      padding-left: 2rem;
+      text-indent: -2rem;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-bamboo-800 selection:text-linen">
+
+  <!-- Top Cultural Context Ribbon -->
+  <div class="bg-bamboo-900 text-linen/90 text-xs py-2 px-4 border-b border-bamboo-700/40">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <span class="tracking-wide uppercase font-semibold text-palay-500">Philippine Intangible Cultural Heritage (ICH)</span>
+      <span class="hidden sm:inline text-linen/80">Pre-Colonial Roots &amp; Colonial Encounters in Philippine Performing Arts</span>
+      <button onclick="toggleReferencesModal(true)" class="underline decoration-palay-500 underline-offset-4 hover:text-palay-500 transition font-medium">
+        APA 7 References &amp; Media Credits (9)
+      </button>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 bg-linen/95 backdrop-blur-md border-b border-bamboo-800/15 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <button onclick="navigateTo(1)" class="flex items-center gap-3 text-left group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-bamboo-800 text-linen flex items-center justify-center shadow-sm group-hover:bg-terracotta-600 transition-colors shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M7 3v18M17 3v18" stroke-linecap="round" />
+              <path d="M5 8h4M5 16h4M15 8h4M15 16h4" stroke-linecap="round" />
+              <path d="M9 11c2-1.5 4-1.5 6 0M9 13c2 1.5 4 1.5 6 0" stroke="#D99B26" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div>
+            <span class="font-display font-bold text-lg sm:text-xl text-bamboo-900 block leading-tight">Between the Bamboo</span>
+            <span class="text-[11px] sm:text-xs text-bamboo-700 font-medium tracking-wide">Living Heritage &bull; Tinikling</span>
+          </div>
+        </button>
+
+        <!-- Desktop 6-Page Navigation -->
+        <nav aria-label="Primary Page Navigation" class="hidden lg:flex items-center gap-1 bg-linenDark p-1.5 rounded-2xl border border-bamboo-800/10">
+          <button onclick="navigateTo(1)" data-nav="1" class="nav-btn px-3 py-2 rounded-xl text-xs font-semibold transition">1. Living Heritage</button>
+          <button onclick="navigateTo(2)" data-nav="2" class="nav-btn px-3 py-2 rounded-xl text-xs font-semibold transition">2. People &amp; Meanings</button>
+          <button onclick="navigateTo(3)" data-nav="3" class="nav-btn px-3 py-2 rounded-xl text-xs font-semibold transition">3. Changing World</button>
+          <button onclick="navigateTo(4)" data-nav="4" class="nav-btn px-3 py-2 rounded-xl text-xs font-semibold transition">4. Sustainable Dev</button>
+          <button onclick="navigateTo(5)" data-nav="5" class="nav-btn px-3 py-2 rounded-xl text-xs font-semibold transition">5. Call to Action</button>
+          <button onclick="navigateTo(6)" data-nav="6" class="nav-btn px-3 py-2 rounded-xl text-xs font-semibold transition">6. My Journey</button>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl bg-linenDark text-bamboo-900 border border-bamboo-800/15 hover:bg-bamboo-100 transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-linen border-t border-bamboo-800/15 px-4 py-4 space-y-1.5 shadow-lg">
+      <button onclick="navigateTo(1)" data-nav="1" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition">Page 1 &middot; Discover Our Living Heritage</button>
+      <button onclick="navigateTo(2)" data-nav="2" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition">Page 2 &middot; The People, Practices &amp; Cultural Meanings</button>
+      <button onclick="navigateTo(3)" data-nav="3" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition">Page 3 &middot; Living Heritage in a Changing World</button>
+      <button onclick="navigateTo(4)" data-nav="4" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition">Page 4 &middot; Living Heritage &amp; Sustainable Development</button>
+      <button onclick="navigateTo(5)" data-nav="5" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition">Page 5 &middot; Safeguarding Our Heritage: Call to Action</button>
+      <button onclick="navigateTo(6)" data-nav="6" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition">Page 6 &middot; My Living Heritage Journey</button>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 md:py-12">
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 1: DISCOVER OUR LIVING HERITAGE                                  -->
+    <!-- ===================================================================== -->
+    <section id="page-1" class="page-section active space-y-10">
+      <div class="relative overflow-hidden rounded-3xl bg-bamboo-900 text-linen p-7 sm:p-10 md:p-14 shadow-xl border border-bamboo-700/40">
+        <svg class="absolute right-0 top-0 h-full w-1/2 opacity-10 pointer-events-none" viewBox="0 0 200 200" fill="none">
+          <line x1="40" y1="0" x2="40" y2="200" stroke="#FAF7F0" stroke-width="6" />
+          <line x1="95" y1="0" x2="95" y2="200" stroke="#D99B26" stroke-width="4" />
+          <line x1="150" y1="0" x2="150" y2="200" stroke="#FAF7F0" stroke-width="8" />
+          <line x1="0" y1="60" x2="200" y2="140" stroke="#B85032" stroke-width="5" />
+          <line x1="0" y1="140" x2="200" y2="60" stroke="#D99B26" stroke-width="3" />
+        </svg>
+
+        <div class="relative z-10 max-w-3xl space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-bamboo-800 border border-palay-500/40 text-palay-500 text-xs font-semibold uppercase tracking-wider">
+            <span>Page 1 &bull; Introduction &amp; Cultural Background</span>
+          </div>
+          <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold leading-tight text-linen">
+            Between the Bamboo: Pre-Colonial Roots &amp; Colonial Encounters in Philippine Tinikling
+          </h1>
+          <p class="font-serif text-lg sm:text-xl text-linen/90 leading-relaxed">
+            More than a display of agile footwork over clapping bamboo poles, <em>Tinikling</em> is a living archive of Philippine ecological wisdom, pre-colonial Southeast Asian movement, and centuries of cross-cultural transformation.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <button onclick="navigateTo(2)" class="px-5 py-3 rounded-xl bg-terracotta-600 hover:bg-terracotta-700 text-linen font-semibold text-sm shadow transition">
+              Explore the Tradition &rarr;
+            </button>
+            <button onclick="toggleReferencesModal(true)" class="px-5 py-3 rounded-xl bg-bamboo-800 hover:bg-bamboo-700 text-linen border border-linen/20 font-semibold text-sm transition">
+              APA 7 References &amp; Credits
+            </button>
+          </div>
+          <p class="text-[11px] text-linen/65 pt-2">
+            Visual Credit: Original geometric bamboo lattice SVG illustration created for this project (2026).
+          </p>
+        </div>
+      </div>
+
+      <!-- Guide Question Highlight -->
+      <div class="rounded-2xl bg-palay-100 border-l-4 border-palay-600 p-6 sm:p-7 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-widest text-palay-600 block mb-1">Module Guide Question</span>
+        <h2 class="font-serif italic text-xl sm:text-2xl text-charcoal font-semibold">
+          “Why is this aspect of Philippine culture considered living heritage, and why does it matter?”
+        </h2>
+      </div>
+
+      <!-- Topic Description & Cultural-Geographical Context -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 space-y-6 bg-white p-6 sm:p-8 rounded-3xl border border-bamboo-800/10 shadow-sm">
+          <div class="space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-terracotta-600">What is Tinikling?</span>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-bamboo-900">A Living Synthesis of Indigenous &amp; Hispanic Traditions</h3>
+          </div>
+          <p class="text-charcoal/90 leading-relaxed">
+            <strong>Tinikling</strong> is one of the Philippines’ most widely recognized traditional folk dances, performed by dancers stepping, hopping, and gliding between two long bamboo poles beaten rhythmically against wooden cross-bars and against each other (Encyclopædia Britannica, n.d.; PinasCulture, n.d.). Examined through the lens of <em>pre-colonial versus colonial influences</em>, Tinikling demonstrates how indigenous Philippine performing traditions absorbed and adapted external cultural elements over centuries (National Commission for Culture and the Arts [NCCA], n.d.).
+          </p>
+          <p class="text-charcoal/90 leading-relaxed">
+            Ethnochoreological comparisons place Tinikling within a broader family of Southeast Asian bamboo-pole percussion dances—sharing structural similarities with Sabah’s <em>Magunatip</em>, Thailand’s <em>Lao Krathop Mai</em>, and Northeast India’s <em>Cheraw</em> (City Dance, n.d.; DanceUS, n.d.). According to Visayan oral tradition and cultural narratives, the dance’s kinetic vocabulary was inspired by the agile gait of the native <strong>tikling</strong> bird (buff-banded rail, <em>Gallirallus philippensis</em>) as it moves through tall marsh grasses and evades bamboo traps set by rice farmers (Buot, 2012; The Culture Trip, n.d.).
+          </p>
+          <p class="text-charcoal/90 leading-relaxed">
+            During the Spanish colonial period (1565–1898), this indigenous agrarian performance incorporated Hispanic musical and aesthetic conventions. As documented by the National Commission for Culture and the Arts (NCCA, n.d.), Spanish colonial influence reshaped native dances through Hispanicized attire (such as the <em>balintawak</em>, <em>patadyong</em>, and <em>barong tagalog</em>), upright courtly carriage, and the adoption of triple-meter (3/4) <em>rondalla</em> string ensemble accompaniment (SalsaVida, n.d.).
+          </p>
+        </div>
+
+        <!-- Geographical & Ecological Origin Card -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="rounded-3xl bg-bamboo-100/70 p-6 sm:p-8 border border-bamboo-700/20 space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-bamboo-800 text-palay-500 flex items-center justify-center font-bold">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-bamboo-700">Geographical Hearth</span>
+                <h4 class="font-display text-xl font-bold text-bamboo-900">Leyte, Eastern Visayas</h4>
+              </div>
+            </div>
+            <p class="text-sm sm:text-base text-charcoal/90 leading-relaxed">
+              Cultural histories trace Tinikling’s origins to the island of <strong>Leyte</strong> in the Eastern Visayas region of the central Philippines, home to Waray-waray agricultural communities (City Dance, n.d.; Encyclopædia Britannica, n.d.). In traditional Leyteño narratives, farmers working in lowland rice paddies observed the long-legged <em>tikling</em> bird stepping delicately over bamboo traps (<em>bitik</em>) laid to protect ripening <em>palay</em> (rice) crops (Buot, 2012; PinasCulture, n.d.).
+            </p>
+            <div class="pt-2 border-t border-bamboo-800/15 grid grid-cols-2 gap-3 text-xs">
+              <div class="bg-white/80 p-3 rounded-xl">
+                <span class="font-bold text-bamboo-900 block">Traditional Motif</span>
+                <span class="text-charcoal/80"><em>Tikling</em> Rail &amp; Rice Agroecosystems (Buot, 2012)</span>
+              </div>
+              <div class="bg-white/80 p-3 rounded-xl">
+                <span class="font-bold text-bamboo-900 block">Cultural Layering</span>
+                <span class="text-charcoal/80">Visayan Agrarian + Hispanic 3/4 Meter (NCCA, n.d.)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-3xl bg-white p-6 sm:p-7 border border-bamboo-800/10 shadow-sm space-y-4">
+            <h4 class="font-display text-lg font-bold text-bamboo-900">Historical Strata at a Glance</h4>
+            <ul class="space-y-3 text-sm">
+              <li class="flex gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-bamboo-700 mt-1.5 shrink-0"></span>
+                <div>
+                  <strong class="text-bamboo-900">Pre-Colonial Era:</strong> Indigenous ecological mimicry, barefoot agility, and percussive bamboo rhythms rooted in Southeast Asian agricultural life (City Dance, n.d.; DanceUS, n.d.).
+                </div>
+              </li>
+              <li class="flex gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-terracotta-600 mt-1.5 shrink-0"></span>
+                <div>
+                  <strong class="text-terracotta-700">Spanish Colonial Era (1565–1898):</strong> Infusion of Hispanic 3/4 waltz meter, <em>rondalla</em> strings, colonial peasant attire, and oral lore of hacienda laborers (NCCA, n.d.; SalsaVida, n.d.).
+                </div>
+              </li>
+              <li class="flex gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-palay-600 mt-1.5 shrink-0"></span>
+                <div>
+                  <strong class="text-palay-600">20th Century to Present:</strong> Codified in Philippine folk dance scholarship, staged internationally by national troupes, and practiced in schools, fiestas, and diaspora communities (Encyclopædia Britannica, n.d.; The Culture Trip, n.d.).
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Feature: Digital Cultural Flashcards -->
+      <div class="rounded-3xl bg-white p-6 sm:p-8 border border-bamboo-800/10 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-terracotta-600">Interactive Learning Tool &bull; Cultural Flashcards</span>
+            <h3 class="font-display text-2xl font-bold text-bamboo-900 mt-0.5">Key Concepts &amp; Cultural Terms</h3>
+          </div>
+          <span class="text-xs text-charcoal/65">Click any card to flip between term and cultural explanation</span>
+        </div>
+        <div id="flashcards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- Why It Is Living Heritage -->
+      <div class="rounded-3xl bg-white p-6 sm:p-10 border border-bamboo-800/10 shadow-sm space-y-6">
+        <div class="max-w-3xl space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-bamboo-700">Living Heritage Significance</span>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-bamboo-900">Why Tinikling is “Living Heritage” — And Why It Matters</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-5 rounded-2xl bg-linen border border-bamboo-800/10 space-y-2">
+            <div class="w-9 h-9 rounded-lg bg-bamboo-800 text-linen flex items-center justify-center font-display font-bold">01</div>
+            <h4 class="font-display font-bold text-lg text-bamboo-900">Embodied, Not Frozen</h4>
+            <p class="text-sm text-charcoal/85 leading-relaxed">
+              Intangible cultural heritage endures through active human enactment rather than static monuments. Whenever bamboo poles strike wood and dancers step in rhythmic synchrony, Tinikling is continuously recreated across Leyte fiestas, classrooms, and global stages (PinasCulture, n.d.; The Culture Trip, n.d.).
+            </p>
+          </div>
+          <div class="p-5 rounded-2xl bg-linen border border-bamboo-800/10 space-y-2">
+            <div class="w-9 h-9 rounded-lg bg-terracotta-600 text-linen flex items-center justify-center font-display font-bold">02</div>
+            <h4 class="font-display font-bold text-lg text-bamboo-900">Unpacking Colonial History</h4>
+            <p class="text-sm text-charcoal/85 leading-relaxed">
+              Studying Tinikling illustrates cultural agency during colonization: Philippine communities selectively integrated Hispanic musical forms while preserving pre-colonial Visayan agrarian narratives within the choreography (NCCA, n.d.).
+            </p>
+          </div>
+          <div class="p-5 rounded-2xl bg-linen border border-bamboo-800/10 space-y-2">
+            <div class="w-9 h-9 rounded-lg bg-palay-600 text-linen flex items-center justify-center font-display font-bold">03</div>
+            <h4 class="font-display font-bold text-lg text-bamboo-900">Environmental &amp; Health Value</h4>
+            <p class="text-sm text-charcoal/85 leading-relaxed">
+              Peer-reviewed research shows that Tinikling encodes ecological awareness of Philippine agrobiodiversity landscapes (Buot, 2012) while providing vigorous, culturally meaningful aerobic physical activity (Heil et al., 2019).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 2: THE PEOPLE, PRACTICES, AND CULTURAL MEANINGS                  -->
+    <!-- ===================================================================== -->
+    <section id="page-2" class="page-section space-y-10">
+      <div class="space-y-3 border-b border-bamboo-800/15 pb-6">
+        <span class="inline-block px-3 py-1 rounded-full bg-bamboo-100 text-bamboo-800 text-xs font-bold uppercase tracking-wider">
+          Page 2 &bull; Understanding the Heritage &amp; Its Societal Significance
+        </span>
+        <h1 class="font-display text-3xl sm:text-4xl font-bold text-bamboo-900">
+          The People, Practices, and Cultural Meanings
+        </h1>
+        <p class="font-serif text-lg text-charcoal/80 max-w-3xl">
+          How communities perform, interpret, and transmit Tinikling across generations—and how pre-colonial and colonial influences converged within its choreography.
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-terracotta-100 border-l-4 border-terracotta-600 p-6 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-widest text-terracotta-700 block mb-1">Module Guide Question</span>
+        <h2 class="font-serif italic text-xl sm:text-2xl text-charcoal font-semibold">
+          “What does this heritage mean to the people who practice and transmit it?”
+        </h2>
+      </div>
+
+      <!-- Interactive Pre-Colonial vs. Colonial Influences Comparison -->
+      <div class="rounded-3xl bg-white p-6 sm:p-8 border border-bamboo-800/10 shadow-sm space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-terracotta-600">Core Analytical Lens</span>
+            <h3 class="font-display text-2xl font-bold text-bamboo-900">Tracing Pre-Colonial Roots vs. Colonial Transformations</h3>
+          </div>
+          <div class="inline-flex rounded-xl bg-linenDark p-1 border border-bamboo-800/10 self-start">
+            <button id="tab-both" onclick="setInfluenceFilter('both')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-bamboo-800 text-linen transition">Side-by-Side</button>
+            <button id="tab-pre" onclick="setInfluenceFilter('pre')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-charcoal/75 hover:text-bamboo-900 transition">Pre-Colonial</button>
+            <button id="tab-col" onclick="setInfluenceFilter('col')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-charcoal/75 hover:text-bamboo-900 transition">Spanish Colonial</button>
+          </div>
+        </div>
+
+        <div id="influence-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div id="card-precolonial" class="rounded-2xl bg-bamboo-100/60 border border-bamboo-700/25 p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-bamboo-800 text-linen text-xs font-bold">Pre-Colonial &amp; Indigenous Layer</span>
+              <span class="text-xs font-semibold text-bamboo-800">Before 1565</span>
+            </div>
+            <h4 class="font-display text-xl font-bold text-bamboo-900">Southeast Asian Agrarian &amp; Ecological Roots</h4>
+            <ul class="space-y-3 text-sm text-charcoal/90 leading-relaxed">
+              <li>
+                <strong>Ecological Mimicry:</strong> Traditional accounts hold that the dance’s darting footwork and outstretched arm balances emulate the <em>tikling</em> bird navigating rice fields and bamboo snares (Buot, 2012; City Dance, n.d.).
+              </li>
+              <li>
+                <strong>Regional Bamboo Kinship:</strong> Comparative dance scholarship notes parallels with non-Hispanicized Southeast Asian bamboo-pole dances (such as Sabah’s <em>Magunatip</em>), reflecting shared regional percussive traditions (DanceUS, n.d.).
+              </li>
+              <li>
+                <strong>Communal Harvest Gatherings:</strong> Historically associated with post-harvest celebrations, courtship, and displays of agility in rural Visayan communities (PinasCulture, n.d.).
+              </li>
+              <li>
+                <strong>Indigenous Attire:</strong> Prior to Spanish colonial dress codes, rural dancers wore lightweight handwoven local textiles suited to agricultural life (NCCA, n.d.).
+              </li>
+            </ul>
+          </div>
+
+          <div id="card-colonial" class="rounded-2xl bg-terracotta-100/50 border border-terracotta-600/25 p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-terracotta-600 text-linen text-xs font-bold">Spanish Colonial Transformation</span>
+              <span class="text-xs font-semibold text-terracotta-700">1565 – 1898</span>
+            </div>
+            <h4 class="font-display text-xl font-bold text-terracotta-700">Hispanicization &amp; Syncretic Adaptation</h4>
+            <ul class="space-y-3 text-sm text-charcoal/90 leading-relaxed">
+              <li>
+                <strong>Triple-Meter (3/4) Musical Shift:</strong> As documented by the NCCA (n.d.), Spanish colonization introduced European waltz and <em>habanera</em> rhythms, adapting Tinikling into a lively 3/4 time signature accompanied by <em>rondalla</em> plucked strings (bandurria, octavina, laud, and guitar) (SalsaVida, n.d.).
+              </li>
+              <li>
+                <strong>Hispanicized Folk Attire:</strong> Female dancers adopted the <em>balintawak</em> or Visayan <em>patadyong</em> with starched <em>camisa</em> and <em>pañuelo</em>, while male dancers wore the <em>barong tagalog</em> over rolled red trousers (PinasCulture, n.d.; SalsaVida, n.d.).
+              </li>
+              <li>
+                <strong>Poise &amp; Courtly Framing:</strong> Upper-body posture became more upright and poised, blending Hispanic salon aesthetics with rapid indigenous footwork (NCCA, n.d.).
+              </li>
+              <li>
+                <strong>Colonial Hacienda Oral Lore:</strong> Folkloric origin narratives also attribute the dance’s swift steps to native laborers under Spanish rule who practiced jumping rapidly between bamboo poles to evade wooden physical punishments (<em>ipit</em>) for working too slowly (SalsaVida, n.d.; The Culture Trip, n.d.).
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- How It Is Performed + Interactive 3/4 Rhythm Simulator -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white p-6 sm:p-8 rounded-3xl border border-bamboo-800/10 shadow-sm">
+        <div class="lg:col-span-7 space-y-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-bamboo-700">Performance Mechanics</span>
+          <h3 class="font-display text-2xl font-bold text-bamboo-900">How Tinikling is Performed &amp; Maintained</h3>
+          <p class="text-sm sm:text-base text-charcoal/90 leading-relaxed">
+            A traditional Tinikling ensemble relies on close coordination between two groups of performers: two <strong>bamboo pole clappers</strong> kneeling at opposite ends of two parallel bamboo poles resting on wooden cross-bars, and one or more pairs of <strong>dancers</strong> (Encyclopædia Britannica, n.d.; PinasCulture, n.d.).
+          </p>
+          <p class="text-sm sm:text-base text-charcoal/90 leading-relaxed">
+            Set to a brisk <strong>3/4 waltz rhythm</strong>, the clappers strike the poles twice against the wooden base blocks on beats <strong>1</strong> and <strong>2</strong> (while the poles remain apart), and clap the poles sharply together on beat <strong>3</strong>. Dancers step inside the open bamboo corridor on beats 1 and 2, and hop cleanly outside just as the poles close on beat 3—progressing through choreographic figures such as the <em>Basic Step</em>, <em>Cross Step</em>, and <em>Kuradang</em> as the tempo accelerates (City Dance, n.d.; SalsaVida, n.d.).
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 rounded-2xl bg-bamboo-900 text-linen p-6 space-y-5 shadow-inner">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[11px] uppercase tracking-widest text-palay-500 font-bold">Interactive Rhythm Lab</span>
+              <h4 class="font-display text-lg font-bold">3/4 Tinikling Beat Cycle</h4>
+            </div>
+            <button id="beatToggleBtn" onclick="toggleRhythmSim()" class="px-3.5 py-1.5 rounded-lg bg-palay-500 text-bamboo-900 font-bold text-xs hover:bg-palay-600 hover:text-linen transition">
+              Start Rhythm
+            </button>
+          </div>
+
+          <div class="bg-bamboo-800/70 rounded-xl p-5 flex flex-col items-center justify-center space-y-5 border border-linen/10">
+            <div id="pole-top" class="pole-bar pole-open-top w-full h-3.5 rounded-full bg-palay-500 shadow"></div>
+            <div id="beat-instruction" class="text-center text-xs font-bold uppercase tracking-wider text-linen">
+              Ready &bull; Press “Start Rhythm”
+            </div>
+            <div id="pole-bottom" class="pole-bar pole-open-bottom w-full h-3.5 rounded-full bg-palay-500 shadow"></div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 text-center text-xs">
+            <div id="beat-box-1" class="p-2.5 rounded-xl bg-bamboo-800 border border-linen/10 transition">
+              <span class="block font-display font-bold text-base text-palay-500">Beat 1</span>
+              <span class="text-linen/80">Tap Wood (In)</span>
+            </div>
+            <div id="beat-box-2" class="p-2.5 rounded-xl bg-bamboo-800 border border-linen/10 transition">
+              <span class="block font-display font-bold text-base text-palay-500">Beat 2</span>
+              <span class="text-linen/80">Tap Wood (In)</span>
+            </div>
+            <div id="beat-box-3" class="p-2.5 rounded-xl bg-bamboo-800 border border-linen/10 transition">
+              <span class="block font-display font-bold text-base text-terracotta-100">Beat 3</span>
+              <span class="text-linen/80">Clap Poles (Out)</span>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-linen/65 leading-snug">
+            Interactive Diagram Credit: Original CSS/JS visual rhythm simulator adapted from 3/4 rhythmic descriptions in City Dance (n.d.) and SalsaVida (n.d.).
+          </p>
+        </div>
+      </div>
+
+      <!-- Cultural Knowledge, Identity & Regional Specificity -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="rounded-3xl bg-white p-6 sm:p-8 border border-bamboo-800/10 shadow-sm space-y-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-bamboo-700">Values &amp; Embodied Knowledge</span>
+          <h3 class="font-display text-2xl font-bold text-bamboo-900">What Tinikling Means to Practitioners</h3>
+          <p class="text-sm sm:text-base text-charcoal/90 leading-relaxed">
+            In her dance movement analysis, Buot (2012) demonstrates that Tinikling portrays a Philippine <em>agrobiodiversity landscape</em>. Its spatial pathways, rhythmic pauses, and agile leaps reflect farmers’ close ecological familiarity with rice paddies, bamboo groves, and native avian wildlife (Buot, 2012).
+          </p>
+          <p class="text-sm sm:text-base text-charcoal/90 leading-relaxed">
+            Socially, performing Tinikling reinforces communal trust, teamwork, and rhythmic empathy: dancers depend on the steady timing of the bamboo clappers, while clappers must attentively track the dancers’ momentum as speed increases (Heil et al., 2019; PinasCulture, n.d.).
+          </p>
+        </div>
+
+        <div class="rounded-3xl bg-white p-6 sm:p-8 border border-bamboo-800/10 shadow-sm space-y-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-terracotta-600">Regional Diversity &amp; Transmission</span>
+          <h3 class="font-display text-2xl font-bold text-bamboo-900">Across Communities: Honoring Cultural Distinctions</h3>
+          <p class="text-sm sm:text-base text-charcoal/90 leading-relaxed">
+            In Leyte and neighboring Visayan communities, Tinikling is transmitted during town fiestas, harvest celebrations, and school Physical Education programs, as well as through cultural folk dance troupes (Encyclopædia Britannica, n.d.; The Culture Trip, n.d.).
+          </p>
+          <div class="p-4 rounded-2xl bg-linen border border-bamboo-800/15 text-sm text-charcoal/90 space-y-1.5">
+            <strong class="text-bamboo-900 block">Avoiding Cultural Conflation:</strong>
+            <p class="leading-relaxed">
+              Although Tinikling is widely celebrated as a symbol of Philippine folk dance, Philippine bamboo dances are not uniform across ethnolinguistic groups. For example, the Maranao people of Lanao del Sur in Mindanao perform <strong>Singkil</strong>—an aristocratic dance linked to the <em>Darangen</em> epic tradition using four criss-crossed poles and fans—which carries distinct cultural meanings from Leyte’s agrarian, Hispanic-Visayan <em>Tinikling</em> (DanceUS, n.d.; NCCA, n.d.).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 3: LIVING HERITAGE IN A CHANGING WORLD                           -->
+    <!-- ===================================================================== -->
+    <section id="page-3" class="page-section space-y-10">
+      <div class="space-y-3 border-b border-bamboo-800/15 pb-6">
+        <span class="inline-block px-3 py-1 rounded-full bg-palay-100 text-palay-600 text-xs font-bold uppercase tracking-wider">
+          Page 3 &bull; Modernization, Globalization &amp; Contemporary Challenges
+        </span>
+        <h1 class="font-display text-3xl sm:text-4xl font-bold text-bamboo-900">
+          Living Heritage in a Changing World
+        </h1>
+        <p class="font-serif text-lg text-charcoal/80 max-w-3xl">
+          Examining how urbanization, digital globalization, and shifting lifestyles reshape how Tinikling is practiced, understood, and passed on today.
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-bamboo-100 border-l-4 border-bamboo-800 p-6 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-widest text-bamboo-800 block mb-1">Module Guide Question</span>
+        <h2 class="font-serif italic text-xl sm:text-2xl text-charcoal font-semibold">
+          “How is this tradition changing, and what do these changes mean for the communities involved?”
+        </h2>
+      </div>
+
+      <!-- Interactive Historical Timeline -->
+      <div class="rounded-3xl bg-white p-6 sm:p-8 border border-bamboo-800/10 shadow-sm space-y-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-terracotta-600">Interactive Learning Tool &bull; Historical Timeline</span>
+          <h3 class="font-display text-2xl font-bold text-bamboo-900 mt-0.5">Evolution of Tinikling Across Eras</h3>
+          <p class="text-sm text-charcoal/75 mt-1">Select a historical era below to explore key shifts in musical form, attire, and transmission.</p>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3" role="tablist" aria-label="Historical Eras">
+          <button onclick="selectTimeline(0)" id="tl-btn-0" class="tl-btn text-left p-4 rounded-2xl border-2 border-terracotta-600 bg-terracotta-100/50 transition">
+            <span class="text-[11px] font-bold uppercase text-terracotta-700 block">Pre-1565</span>
+            <span class="font-display font-bold text-sm text-bamboo-900">Pre-Colonial Roots</span>
+          </button>
+          <button onclick="selectTimeline(1)" id="tl-btn-1" class="tl-btn text-left p-4 rounded-2xl border-2 border-bamboo-800/10 bg-linen hover:border-bamboo-700 transition">
+            <span class="text-[11px] font-bold uppercase text-bamboo-700 block">1565–1898</span>
+            <span class="font-display font-bold text-sm text-bamboo-900">Spanish Colonial Era</span>
+          </button>
+          <button onclick="selectTimeline(2)" id="tl-btn-2" class="tl-btn text-left p-4 rounded-2xl border-2 border-bamboo-800/10 bg-linen hover:border-bamboo-700 transition">
+            <span class="text-[11px] font-bold uppercase text-bamboo-700 block">1900s–1970s</span>
+            <span class="font-display font-bold text-sm text-bamboo-900">Codification &amp; Tours</span>
+          </button>
+          <button onclick="selectTimeline(3)" id="tl-btn-3" class="tl-btn text-left p-4 rounded-2xl border-2 border-bamboo-800/10 bg-linen hover:border-bamboo-700 transition">
+            <span class="text-[11px] font-bold uppercase text-bamboo-700 block">2000s–Present</span>
+            <span class="font-display font-bold text-sm text-bamboo-900">Globalization &amp; Health</span>
+          </button>
+        </div>
+
+        <div id="timeline-content" class="rounded-2xl bg-linen p-5 sm:p-6 border border-bamboo-800/15 space-y-2.5"></div>
+      </div>
+
+      <!-- Three Contemporary Influences -->
+      <div class="space-y-4">
+        <h3 class="font-display text-2xl font-bold text-bamboo-900">Three Contemporary Forces Shaping Tinikling</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="rounded-3xl bg-white p-6 border border-bamboo-800/10 shadow-sm space-y-3">
+            <span class="px-2.5 py-1 rounded-lg bg-bamboo-100 text-bamboo-800 text-xs font-bold">1. Environmental &amp; Land Use Change</span>
+            <h4 class="font-display text-xl font-bold text-bamboo-900">Shrinking Rice Landscapes</h4>
+            <p class="text-sm text-charcoal/85 leading-relaxed">
+              As Buot (2012) emphasizes, Tinikling’s choreography depicts a lowland rice agrobiodiversity landscape. Urban expansion and changing agricultural land use mean fewer young learners have direct daily experience with wetland rice ecosystems, bamboo harvesting, and the native <em>tikling</em> bird (Buot, 2012).
+            </p>
+          </div>
+
+          <div class="rounded-3xl bg-white p-6 border border-bamboo-800/10 shadow-sm space-y-3">
+            <span class="px-2.5 py-1 rounded-lg bg-terracotta-100 text-terracotta-700 text-xs font-bold">2. Digital Media &amp; Globalization</span>
+            <h4 class="font-display text-xl font-bold text-bamboo-900">Global Stages &amp; Modern Fusion</h4>
+            <p class="text-sm text-charcoal/85 leading-relaxed">
+              International folkloric tours, digital video platforms, and Filipino diaspora cultural showcases frequently adapt Tinikling for global audiences—including contemporary remixes that pair traditional bamboo rhythms with modern pop or hip-hop music (SalsaVida, n.d.; The Culture Trip, n.d.).
+            </p>
+          </div>
+
+          <div class="rounded-3xl bg-white p-6 border border-bamboo-800/10 shadow-sm space-y-3">
+            <span class="px-2.5 py-1 rounded-lg bg-palay-100 text-palay-600 text-xs font-bold">3. Sedentary Modern Lifestyles</span>
+            <h4 class="font-display text-xl font-bold text-bamboo-900">Physical Activity &amp; Health Shifts</h4>
+            <p class="text-sm text-charcoal/85 leading-relaxed">
+              Modern sedentary routines and declining physical activity levels have prompted health researchers to examine culturally relevant traditional dances like Tinikling as engaging alternatives to conventional exercise (Heil et al., 2019).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Balanced Matrix: Opportunities vs. Threats -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div class="rounded-3xl bg-bamboo-900 text-linen p-6 sm:p-8 space-y-5 shadow-md">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-palay-500 text-bamboo-900 flex items-center justify-center font-bold">+</div>
+            <h3 class="font-display text-2xl font-bold">Opportunities &amp; Positive Transformations</h3>
+          </div>
+          <ul class="space-y-4 text-sm text-linen/90 leading-relaxed">
+            <li class="bg-bamboo-800/70 p-4 rounded-2xl border border-linen/10">
+              <strong class="text-palay-500 block mb-1">Global Recognition &amp; Diaspora Connection:</strong>
+              International performances (such as those by the Bayanihan Philippine National Folk Dance Company) and online cultural sharing help overseas Filipinos reconnect with their roots and introduce Philippine heritage worldwide (Encyclopædia Britannica, n.d.; The Culture Trip, n.d.).
+            </li>
+            <li class="bg-bamboo-800/70 p-4 rounded-2xl border border-linen/10">
+              <strong class="text-palay-500 block mb-1">Creative Youth Engagement:</strong>
+              Contemporary music pairings and creative bamboo choreography invite younger generations to participate actively rather than treating traditional dance as static (SalsaVida, n.d.).
+            </li>
+            <li class="bg-bamboo-800/70 p-4 rounded-2xl border border-linen/10">
+              <strong class="text-palay-500 block mb-1">Evidence-Based Health &amp; PE Integration:</strong>
+              Empirical exercise science confirms Tinikling’s cardiovascular benefits, supporting its inclusion in school physical education and community wellness programs (Heil et al., 2019).
+            </li>
+          </ul>
+        </div>
+
+        <div class="rounded-3xl bg-white border border-terracotta-600/25 p-6 sm:p-8 space-y-5 shadow-sm">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-terracotta-600 text-linen flex items-center justify-center font-bold">!</div>
+            <h3 class="font-display text-2xl font-bold text-terracotta-700">Threats to Cultural Continuity</h3>
+          </div>
+          <ul class="space-y-4 text-sm text-charcoal/90 leading-relaxed">
+            <li class="bg-terracotta-100/45 p-4 rounded-2xl border border-terracotta-600/15">
+              <strong class="text-terracotta-700 block mb-1">Decontextualization from Agrarian Roots:</strong>
+              When staged solely as a fast-paced novelty act without explaining its Visayan agricultural and ecological context, learners risk missing the dance’s deeper cultural meaning (Buot, 2012).
+            </li>
+            <li class="bg-terracotta-100/45 p-4 rounded-2xl border border-terracotta-600/15">
+              <strong class="text-terracotta-700 block mb-1">Decline of Live Rondalla Accompaniment:</strong>
+              Reliance on pre-recorded audio tracks in classrooms and events reduces opportunities for live <em>rondalla</em> musicians to interact dynamically with dancers (NCCA, n.d.; PinasCulture, n.d.).
+            </li>
+            <li class="bg-terracotta-100/45 p-4 rounded-2xl border border-terracotta-600/15">
+              <strong class="text-terracotta-700 block mb-1">Over-Standardization:</strong>
+              Treating a single standardized stage routine as the only valid form can obscure regional Visayan improvisational nuances and local community variations (City Dance, n.d.).
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Documented Community Responses -->
+      <div class="rounded-3xl bg-linenDark p-6 sm:p-8 border border-bamboo-800/15 space-y-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-bamboo-800">Community Resilience &amp; Adaptation</span>
+        <h3 class="font-display text-2xl font-bold text-bamboo-900">How Communities Respond &amp; Adapt</h3>
+        <p class="text-sm sm:text-base text-charcoal/90 leading-relaxed">
+          Cultural bearers, educators, and folk dance ensembles continue to balance preservation with innovation. In Leyte and across the Philippines, regional festivals, school curricula, and cultural workshops pair movement instruction with storytelling about the <em>tikling</em> bird, Waray-waray agricultural heritage, and Spanish-era <em>rondalla</em> music—ensuring that both traditional and contemporary interpretations remain anchored in cultural respect (PinasCulture, n.d.; The Culture Trip, n.d.).
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 4: LIVING HERITAGE AND SUSTAINABLE DEVELOPMENT                   -->
+    <!-- ===================================================================== -->
+    <section id="page-4" class="page-section space-y-10">
+      <div class="space-y-3 border-b border-bamboo-800/15 pb-6">
+        <span class="inline-block px-3 py-1 rounded-full bg-bamboo-100 text-bamboo-800 text-xs font-bold uppercase tracking-wider">
+          Page 4 &bull; Connecting ICH with the UN Sustainable Development Goals
+        </span>
+        <h1 class="font-display text-3xl sm:text-4xl font-bold text-bamboo-900">
+          Living Heritage and Sustainable Development
+        </h1>
+        <p class="font-serif text-lg text-charcoal/80 max-w-3xl">
+          How safeguarding Tinikling advances human health, ecological stewardship, and inclusive cultural education under the United Nations 2030 Agenda.
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-palay-100 border-l-4 border-palay-600 p-6 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-widest text-palay-600 block mb-1">Module Guide Question</span>
+        <h2 class="font-serif italic text-xl sm:text-2xl text-charcoal font-semibold">
+          “How can safeguarding this living heritage contribute to a more sustainable future?”
+        </h2>
+      </div>
+
+      <!-- Deep SDG Connections -->
+      <div class="space-y-6">
+        <article class="rounded-3xl bg-white p-6 sm:p-8 border border-bamboo-800/10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-4 rounded-2xl bg-bamboo-800 text-linen p-6 space-y-2">
+            <span class="text-xs font-bold uppercase tracking-widest text-palay-500">UN Sustainable Development Goal 3</span>
+            <h3 class="font-display text-2xl font-bold">Good Health &amp; Well-Being</h3>
+            <p class="text-xs text-linen/80 leading-relaxed pt-1">
+              Ensure healthy lives and promote well-being for all at all ages through culturally relevant physical activity.
+            </p>
+          </div>
+          <div class="lg:col-span-8 space-y-3 text-sm sm:text-base text-charcoal/90 leading-relaxed">
+            <h4 class="font-display text-xl font-bold text-bamboo-900">Evidence-Based Cardiovascular &amp; Community Wellness</h4>
+            <p>
+              In their physiological investigation, <em>The Energy Expenditure of Tinikling: A Culturally Relevant Filipino Dance</em>, Heil et al. (2019) measured oxygen uptake and metabolic equivalents (METs) during Tinikling performance. Their findings demonstrate that Tinikling elicits <strong>moderate-to-vigorous physical activity (MVPA)</strong> intensity comparable to brisk aerobic exercise, supporting cardiovascular fitness, agility, and neuromuscular coordination (Heil et al., 2019).
+            </p>
+            <p>
+              Beyond physical fitness, Tinikling fosters social well-being by requiring rhythmic cooperation between dancers and bamboo clappers—offering youth and adults an accessible, low-cost, culturally affirming way to stay active together (Heil et al., 2019; PinasCulture, n.d.).
+            </p>
+          </div>
+        </article>
+
+        <article class="rounded-3xl bg-white p-6 sm:p-8 border border-bamboo-800/10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-4 rounded-2xl bg-bamboo-700 text-linen p-6 space-y-2">
+            <span class="text-xs font-bold uppercase tracking-widest text-palay-500">UN Sustainable Development Goal 15</span>
+            <h3 class="font-display text-2xl font-bold">Life on Land &amp; Biodiversity</h3>
+            <p class="text-xs text-linen/80 leading-relaxed pt-1">
+              Protect, restore, and promote sustainable use of terrestrial ecosystems and halt biodiversity loss.
+            </p>
+          </div>
+          <div class="lg:col-span-8 space-y-3 text-sm sm:text-base text-charcoal/90 leading-relaxed">
+            <h4 class="font-display text-xl font-bold text-bamboo-900">Embodied Agrobiodiversity &amp; Wetland Stewardship</h4>
+            <p>
+              According to Buot (2012), Tinikling serves as a choreographic portrayal of a Philippine <em>agrobiodiversity landscape</em>. Its movements reflect careful local observation of lowland rice ecosystems, native bamboo resources, and the behavior of the native <em>tikling</em> rail (<em>Gallirallus philippensis</em>) (Buot, 2012).
+            </p>
+            <p>
+              Safeguarding Tinikling alongside its ecological backstory reinforces environmental stewardship: learners who understand the dance’s bond with rice wetlands and native bamboo gain stronger cultural motivation to protect local agrobiodiversity and terrestrial habitats (Buot, 2012).
+            </p>
+          </div>
+        </article>
+
+        <article class="rounded-3xl bg-white p-6 sm:p-8 border border-bamboo-800/10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-4 rounded-2xl bg-terracotta-600 text-linen p-6 space-y-2">
+            <span class="text-xs font-bold uppercase tracking-widest text-palay-100">UN Sustainable Development Goal 4</span>
+            <h3 class="font-display text-2xl font-bold">Quality Education (Target 4.7)</h3>
+            <p class="text-xs text-linen/90 leading-relaxed pt-1">
+              Ensure learners acquire knowledge and skills needed to promote sustainable development and appreciation of cultural diversity.
+            </p>
+          </div>
+          <div class="lg:col-span-8 space-y-3 text-sm sm:text-base text-charcoal/90 leading-relaxed">
+            <h4 class="font-display text-xl font-bold text-bamboo-900">Historical &amp; Cultural Literacy Across Generations</h4>
+            <p>
+              Teaching Tinikling with historical context—tracing both its pre-colonial Southeast Asian parallels and its Spanish colonial musical adaptations—supports inclusive cultural education (Encyclopædia Britannica, n.d.; NCCA, n.d.). Rather than learning steps by rote alone, students engage critically with Philippine history, music, and local ecological knowledge (Buot, 2012; The Culture Trip, n.d.).
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Interactive Knowledge Check Quiz -->
+      <div class="rounded-3xl bg-white p-6 sm:p-8 border border-bamboo-800/10 shadow-sm space-y-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-terracotta-600">Interactive Learning Tool &bull; Knowledge Check</span>
+          <h3 class="font-display text-2xl font-bold text-bamboo-900 mt-0.5">Test Your Understanding</h3>
+        </div>
+        <div id="quiz-container" class="space-y-4"></div>
+        <div id="quiz-score-banner" class="hidden rounded-2xl bg-bamboo-100 border border-bamboo-700/25 p-4 flex flex-wrap items-center justify-between gap-3">
+          <p id="quiz-score-text" class="font-display font-bold text-bamboo-900"></p>
+          <button onclick="resetQuiz()" class="px-4 py-2 rounded-xl bg-bamboo-800 text-linen text-xs font-bold hover:bg-bamboo-900 transition">
+            Retake Quiz
+          </button>
+        </div>
+      </div>
+
+      <!-- Synthesis -->
+      <div class="rounded-3xl bg-bamboo-900 text-linen p-6 sm:p-9 space-y-4 shadow-lg">
+        <span class="text-xs font-bold uppercase tracking-widest text-palay-500">Intergenerational Sustainability</span>
+        <h3 class="font-display text-2xl sm:text-3xl font-bold">Why Safeguarding Tinikling Matters for Future Generations</h3>
+        <p class="text-sm sm:text-base text-linen/90 leading-relaxed">
+          Safeguarding Tinikling ensures that future generations inherit a living tradition that promotes physical vitality (Heil et al., 2019), preserves cultural memory of Philippine agrobiodiversity landscapes (Buot, 2012), and deepens appreciation for how Filipino communities creatively synthesized indigenous and colonial influences over time (NCCA, n.d.).
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 5: SAFEGUARDING OUR HERITAGE: A CALL TO ACTION                   -->
+    <!-- ===================================================================== -->
+    <section id="page-5" class="page-section space-y-10">
+      <div class="space-y-3 border-b border-bamboo-800/15 pb-6">
+        <span class="inline-block px-3 py-1 rounded-full bg-terracotta-100 text-terracotta-700 text-xs font-bold uppercase tracking-wider">
+          Page 5 &bull; Proposed Safeguarding Initiative
+        </span>
+        <h1 class="font-display text-3xl sm:text-4xl font-bold text-bamboo-900">
+          Kawayan sa Kabataan
+        </h1>
+        <p class="font-serif text-lg text-charcoal/80 max-w-3xl">
+          A school-based, youth-led safeguarding initiative partnering with DepEd and Visayan cultural bearers to contextualize Tinikling in basic education.
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-terracotta-100 border-l-4 border-terracotta-600 p-6 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-widest text-terracotta-700 block mb-1">Module Guide Question</span>
+        <h2 class="font-serif italic text-xl sm:text-2xl text-charcoal font-semibold">
+          “What can young people realistically do to support the continued practice and transmission of this heritage?”
+        </h2>
+      </div>
+
+      <!-- Problem & Objective -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="rounded-3xl bg-white p-6 sm:p-8 border border-bamboo-800/10 shadow-sm space-y-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-terracotta-700">1. Problem</span>
+          <h3 class="font-display text-xl font-bold text-bamboo-900">Mechanical &amp; Decontextualized School Instruction</h3>
+          <p class="text-sm sm:text-base text-charcoal/90 leading-relaxed">
+            In many Philippine schools, Tinikling is taught primarily as a mechanical Physical Education (PE) routine or a fast-paced Buwan ng Wika stage performance. When it is separated from its Waray linguistic roots, pre-colonial ecological context (the tikling bird and wet-rice agrobiodiversity), and Spanish-colonial musical fusion (rondalla and triple meter), students memorize footwork without understanding the lived history, environmental ethics, and community meanings behind the dance (Buot, 2012; National Commission for Culture and the Arts [NCCA], n.d.).
+          </p>
+        </div>
+
+        <div class="rounded-3xl bg-white p-6 sm:p-8 border border-bamboo-800/10 shadow-sm space-y-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-bamboo-700">2. Objective</span>
+          <h3 class="font-display text-xl font-bold text-bamboo-900">Contextualized PE &amp; MAPEH Integration</h3>
+          <p class="text-sm sm:text-base text-charcoal/90 leading-relaxed">
+            To develop an interdisciplinary, youth-led learning module, and interactive workshop series that integrates Tinikling's ecological origins, pre-colonial vs. colonial musical layers, and physical health benefits into school PE and MAPEH instruction while upholding the authority of Visayan cultural bearers in representing their tradition.
+          </p>
+        </div>
+      </div>
+
+      <!-- Proposed Activities -->
+      <div class="rounded-3xl bg-white p-6 sm:p-8 border border-bamboo-800/10 shadow-sm space-y-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-terracotta-700">3. Proposed Activities</span>
+          <h3 class="font-display text-2xl font-bold text-bamboo-900 mt-0.5">Actionable Safeguarding Steps</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="p-5 rounded-2xl bg-linen border border-bamboo-800/15 space-y-2">
+            <span class="px-2.5 py-1 rounded-md bg-bamboo-800 text-linen text-xs font-bold">Activity 1</span>
+            <h4 class="font-display font-bold text-lg text-bamboo-900">Illustrated Classroom Guide</h4>
+            <p class="text-sm text-charcoal/85 leading-relaxed">
+              Partner with MAPEH teachers and invited Visayan cultural practitioners to produce a concise, illustrated classroom guide explaining the difference between pre-colonial bamboo percussion and Hispanic rondalla meter, Waray folk narratives.
+            </p>
+          </div>
+          <div class="p-5 rounded-2xl bg-linen border border-bamboo-800/15 space-y-2">
+            <span class="px-2.5 py-1 rounded-md bg-bamboo-800 text-linen text-xs font-bold">Activity 2</span>
+            <h4 class="font-display font-bold text-lg text-bamboo-900">Interactive Student Workshops</h4>
+            <p class="text-sm text-charcoal/85 leading-relaxed">
+              Conduct half-day interactive workshops for junior and senior high school students where students learn both pole-clapping musicality and basic footwork alongside cardiovascular wellness tracking.
+            </p>
+          </div>
+          <div class="p-5 rounded-2xl bg-linen border border-bamboo-800/15 space-y-2">
+            <span class="px-2.5 py-1 rounded-md bg-bamboo-800 text-linen text-xs font-bold">Activity 3</span>
+            <h4 class="font-display font-bold text-lg text-bamboo-900">School Exhibit &amp; Demonstration</h4>
+            <p class="text-sm text-charcoal/85 leading-relaxed">
+              Organize a school exhibit pairing live Tinikling demonstrations with educational posters on Philippine bamboo utility and regional distinctions.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Beneficiaries, Partners & Expected Outcomes -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="rounded-3xl bg-white p-6 border border-bamboo-800/10 shadow-sm space-y-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-bamboo-700">4. Target Beneficiaries</span>
+          <ul class="space-y-2 text-sm text-charcoal/90 leading-relaxed list-disc list-inside">
+            <li>Junior and Senior High School students</li>
+            <li>Basic education MAPEH teachers seeking accessible, research-grounded instructional materials on Philippine intangible cultural heritage</li>
+            <li>Local school folk dance clubs and student performers</li>
+          </ul>
+        </div>
+
+        <div class="rounded-3xl bg-white p-6 border border-bamboo-800/10 shadow-sm space-y-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-terracotta-700">5. Possible Partners</span>
+          <ul class="space-y-2 text-sm text-charcoal/90 leading-relaxed list-disc list-inside">
+            <li>Department of Education (DepEd) — School Division Office for classroom integration and teacher alignment</li>
+            <li>MAPEH Department &amp; Campus Folk Dance Troupe — for workshop facilitation, rehearsal spaces, and peer mentoring</li>
+            <li>Local Visayan Cultural Bearers / Regional Folk Dance Educators — to review educational materials for historical accuracy, proper Waray pronunciation, and respectful representation</li>
+          </ul>
+        </div>
+
+        <div class="rounded-3xl bg-white p-6 border border-bamboo-800/10 shadow-sm space-y-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-bamboo-700">6. Expected Outcomes</span>
+          <ul class="space-y-2 text-sm text-charcoal/90 leading-relaxed list-disc list-inside">
+            <li>At least 100–150 students participate in contextualized Tinikling workshops and demonstrate improved understanding of both the dance's cultural meaning and its aerobic fitness value.</li>
+            <li>MAPEH teachers will have a ready-to-use, peer-reviewed lesson supplement bridging Physical Education and Araling Panlipunan.</li>
+            <li>Students shift from viewing Tinikling as a repetitive school requirement to recognizing it as a dynamic, living tradition requiring ethical stewardship.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SDG Connection -->
+      <div class="rounded-3xl bg-white p-6 sm:p-8 border border-bamboo-800/10 shadow-sm space-y-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-palay-600">7. SDG Connection</span>
+        <h3 class="font-display text-2xl font-bold text-bamboo-900">Alignment with UN Sustainable Development Goals</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-charcoal/90 leading-relaxed">
+          <div class="p-4 rounded-2xl bg-linen border border-bamboo-800/10">
+            <strong class="text-bamboo-900 block mb-1">UN SDG 4 (Quality Education — Target 4.7)</strong>
+            Promotes education for sustainable development and appreciation of cultural diversity by embedding historical literacy and ethical heritage representation into standard school curriculum.
+          </div>
+          <div class="p-4 rounded-2xl bg-linen border border-bamboo-800/10">
+            <strong class="text-terracotta-700 block mb-1">UN SDG 3 (Good Health and Well-Being)</strong>
+            Leverages Tinikling's clinically verified moderate-to-vigorous aerobic intensity to encourage joyful, culturally grounded physical activity among youth.
+          </div>
+          <div class="p-4 rounded-2xl bg-linen border border-bamboo-800/10">
+            <strong class="text-bamboo-700 block mb-1">UN SDG 15 (Life on Land)</strong>
+            Connects performing arts education with environmental awareness by highlighting the agrobiodiversity of wet-rice landscapes, sustainable bamboo use, and the conservation of native wetland birds like the tikling.
+          </div>
+        </div>
+      </div>
+
+      <!-- Ethical & Practical Reflection -->
+      <div class="rounded-3xl bg-bamboo-900 text-linen p-6 sm:p-8 space-y-3 shadow-lg">
+        <span class="text-xs font-bold uppercase tracking-widest text-palay-500">Ethical &amp; Practical Reflection (Addressing the Guide Question)</span>
+        <p class="text-sm sm:text-base text-linen/90 leading-relaxed">
+          Young people cannot—and should not—claim ownership over traditions belonging to specific regional communities. Instead, students can realistically act as informed allies and ethical transmitters: verifying historical sources, crediting regional origins rather than flattening diverse Philippine dances into one generic style, consulting cultural bearers before staging adaptations, and sharing accurate cultural context alongside performances in school and online.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 6: MY LIVING HERITAGE JOURNEY                                   -->
+    <!-- ===================================================================== -->
+    <section id="page-6" class="page-section space-y-8">
+      <div class="space-y-3 border-b border-bamboo-800/15 pb-6">
+        <span class="inline-block px-3 py-1 rounded-full bg-bamboo-100 text-bamboo-800 text-xs font-bold uppercase tracking-wider">
+          Page 6 &bull; Personal Reflection on Learning ICH
+        </span>
+        <h1 class="font-display text-3xl sm:text-4xl font-bold text-bamboo-900">
+          My Living Heritage Journey
+        </h1>
+        <p class="font-serif text-lg text-charcoal/80 max-w-3xl">
+          Personal reflection on studying Philippine Intangible Cultural Heritage in English and Filipino.
+        </p>
+      </div>
+
+      <div class="rounded-3xl bg-white p-6 sm:p-9 border border-bamboo-800/20 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-bamboo-800/10 pb-4">
+          <span class="font-display font-bold text-xl text-bamboo-900">Student Reflection</span>
+          <span class="text-xs font-semibold text-bamboo-700 bg-bamboo-100 px-3 py-1 rounded-full">English &amp; Filipino</span>
+        </div>
+        <p class="text-sm sm:text-base text-charcoal/90 leading-relaxed">
+          A topic or module that became my favorite is when we discussed the social structure and when we watched the friar's desk with Kara David. There, I learned that there is no such thing as tribes here in the Philippines and also when Kara David said “ang mabigat ay gumagaan kapag marami ang pumapasan”. Ang personal sakin ng salitang binitawan nya at ng video na yon dahil parang sinasabi na may kasama ka sa hirap mo at the same time, walang hinihinging kapalit kundi ang magtulungan lang. In my favorite activity naman is us learning the different Philippine languages. Ang nice lang makarinig at matutunan ang mga iba’t ibang lengguwaheng meron tayo. It’s also fun to present the languages we have learned. The most important thing that I have learned about Philippine living heritage is that we need to safeguard and take care of our culture to prevent it from dying due to modernization. It influenced my appreciation of Philippine cultural tradition because before, I didn't actually care about this but while studying it, I thought to myself that this is our culture and our country is rich with it, so why not appreciate it more because if I don’t, who will? And one thing I would personally like to do to support the safeguarding of our living heritage is to spread the information that I have learned in our subject and join cultural groups to showcase more of our heritage.
+        </p>
+      </div>
+    </section>
+
+    <!-- Bottom Page-to-Page Pagination Controls -->
+    <div class="mt-12 pt-8 border-t border-bamboo-800/15 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <button id="prevPageBtn" onclick="stepPage(-1)" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-white hover:bg-bamboo-100 text-bamboo-900 border border-bamboo-800/15 font-semibold text-sm transition disabled:opacity-40 disabled:pointer-events-none">
+        &larr; Previous Page
+      </button>
+
+      <div id="pageIndicator" class="text-xs font-bold uppercase tracking-widest text-bamboo-800">
+        Page 1 of 6
+      </div>
+
+      <button id="nextPageBtn" onclick="stepPage(1)" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-bamboo-800 hover:bg-bamboo-900 text-linen font-semibold text-sm shadow-sm transition disabled:opacity-40 disabled:pointer-events-none">
+        Next Page &rarr;
+      </button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-bamboo-900 text-linen/85 border-t border-bamboo-700/40 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="space-y-1.5">
+        <span class="font-display text-xl font-bold text-linen block">Between the Bamboo</span>
+        <p class="text-xs text-linen/70 max-w-md leading-relaxed">
+          Philippine Intangible Cultural Heritage Project &bull; Tracing Pre-Colonial Southeast Asian Roots and Spanish Colonial Influences in <em>Tinikling</em>. All visual icons, bamboo lattice illustrations, and interactive diagrams are original works created for this project (2026).
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <button onclick="toggleReferencesModal(true)" class="px-4 py-2.5 rounded-xl bg-bamboo-800 hover:bg-bamboo-700 text-palay-500 border border-palay-500/30 text-xs font-semibold transition">
+          Open Complete APA 7 Reference List &amp; Credits
+        </button>
+        <button onclick="navigateTo(1)" class="px-4 py-2.5 rounded-xl bg-linen/10 hover:bg-linen/20 text-linen text-xs font-semibold transition">
+          Back to Page 1
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Complete APA 7th Edition References & Media Credits Modal -->
+  <div id="referencesModal" class="fixed inset-0 z-50 hidden bg-charcoal/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-linen max-w-3xl w-full max-h-[85vh] rounded-3xl shadow-2xl border border-bamboo-800/20 flex flex-col overflow-hidden">
+      <div class="p-6 bg-bamboo-900 text-linen flex items-center justify-between">
+        <div>
+          <span class="text-[11px] uppercase tracking-widest text-palay-500 font-bold">APA 7th Edition Bibliography &amp; Attribution</span>
+          <h3 class="font-display text-xl sm:text-2xl font-bold">References &amp; Media Source Credits</h3>
+        </div>
+        <button onclick="toggleReferencesModal(false)" aria-label="Close References" class="p-2 rounded-xl bg-bamboo-800 hover:bg-terracotta-600 text-linen transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-6 text-xs sm:text-sm text-charcoal/90 leading-relaxed">
+        <div class="space-y-3">
+          <h4 class="font-display text-lg font-bold text-bamboo-900 border-b border-bamboo-800/15 pb-2">
+            References (APA 7th Edition)
+          </h4>
+
+          <div class="p-3.5 rounded-xl bg-white border border-bamboo-800/10 apa-reference">
+            Buot, M. M. (2012). Dance movement analysis of Tinikling: A portrayal of an agrobiodiversity landscape. <em>Asia Life Sciences</em>, <em>21</em>(1), 167–176.
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-white border border-bamboo-800/10 apa-reference">
+            City Dance. (n.d.). <em>Tinikling dance history, characteristics &amp; steps</em>. <a href="https://citydance.org/tinikling-dance-history-characteristics-steps/#It_might_originate_from_a_species_of_birds" target="_blank" rel="noopener noreferrer" class="text-terracotta-700 underline break-all">https://citydance.org/tinikling-dance-history-characteristics-steps/#It_might_originate_from_a_species_of_birds</a>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-white border border-bamboo-800/10 apa-reference">
+            DanceUS. (n.d.). <em>Tinikling dance in Philippines</em>. <a href="https://www.danceus.org/style/tinikling-dance-in-philippines/" target="_blank" rel="noopener noreferrer" class="text-terracotta-700 underline break-all">https://www.danceus.org/style/tinikling-dance-in-philippines/</a>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-white border border-bamboo-800/10 apa-reference">
+            Encyclopædia Britannica. (n.d.). <em>Tinikling</em>. <a href="https://www.britannica.com/art/tinikling" target="_blank" rel="noopener noreferrer" class="text-terracotta-700 underline break-all">https://www.britannica.com/art/tinikling</a>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-white border border-bamboo-800/10 apa-reference">
+            Heil, D. P., Angosta, A. D., Zhu, W., &amp; Alforque-Tan, R. (2019). The energy expenditure of Tinikling: A culturally relevant Filipino dance. <em>International Journal of Exercise Science</em>, <em>12</em>(4), 111–121. <a href="https://doi.org/10.70252/FJUG5462" target="_blank" rel="noopener noreferrer" class="text-terracotta-700 underline break-all">https://doi.org/10.70252/FJUG5462</a>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-white border border-bamboo-800/10 apa-reference">
+            National Commission for Culture and the Arts. (n.d.). <em>Philippine dance in the Spanish period</em>. Subcommission on the Arts (SCA) – Dance. <a href="https://www.ncca.gov.ph/about-ncca-3/subcommissions/subcommission-on-the-arts-sca/dance/philippine-dance-in-the-spanish-period/" target="_blank" rel="noopener noreferrer" class="text-terracotta-700 underline break-all">https://www.ncca.gov.ph/about-ncca-3/subcommissions/subcommission-on-the-arts-sca/dance/philippine-dance-in-the-spanish-period/</a>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-white border border-bamboo-800/10 apa-reference">
+            PinasCulture. (n.d.). <em>Tinikling dance: The bamboo dance of the Philippines</em>. <a href="https://pinasculture.com/tinikling-dance-the-bamboo-dance-of-the-philippines/" target="_blank" rel="noopener noreferrer" class="text-terracotta-700 underline break-all">https://pinasculture.com/tinikling-dance-the-bamboo-dance-of-the-philippines/</a>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-white border border-bamboo-800/10 apa-reference">
+            SalsaVida. (n.d.). <em>Tinikling dance Philippines</em>. <a href="https://www.salsavida.com/dancepedia/tinikling-dance-philippines/" target="_blank" rel="noopener noreferrer" class="text-terracotta-700 underline break-all">https://www.salsavida.com/dancepedia/tinikling-dance-philippines/</a>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-white border border-bamboo-800/10 apa-reference">
+            The Culture Trip. (n.d.). <em>Tinikling: The national dance of the Philippines with bamboo poles</em>. <a href="https://theculturetrip.com/asia/philippines/articles/tinikling-the-national-dance-of-the-philippines-with-bamboo-poles" target="_blank" rel="noopener noreferrer" class="text-terracotta-700 underline break-all">https://theculturetrip.com/asia/philippines/articles/tinikling-the-national-dance-of-the-philippines-with-bamboo-poles</a>
+          </div>
+        </div>
+
+        <div class="space-y-3 pt-2">
+          <h4 class="font-display text-lg font-bold text-bamboo-900 border-b border-bamboo-800/15 pb-2">
+            Visual, Illustration &amp; Interactive Media Credits
+          </h4>
+          <ul class="space-y-2 text-xs sm:text-sm text-charcoal/85 bg-white p-4 rounded-xl border border-bamboo-800/10">
+            <li><strong>Header Emblem &amp; UI Icons:</strong> Original inline SVG bamboo emblem and navigation icons created for this project (2026).</li>
+            <li><strong>Page 1 Hero Bamboo Lattice Illustration:</strong> Original geometric vector overlay created for this project (2026).</li>
+            <li><strong>Page 2 Interactive 3/4 Tinikling Beat Lab:</strong> Original interactive CSS/JavaScript rhythm diagram adapted from 3/4 rhythmic descriptions in City Dance (n.d.) and SalsaVida (n.d.).</li>
+            <li><strong>Interactive Flashcards, Timeline &amp; Quiz:</strong> Original educational components built with HTML5, Tailwind CSS, and vanilla JavaScript based strictly on the cited sources above.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Navigation, Rhythm & Learning Tools Script -->
+  <script>
+    let currentPage = 1;
+    const totalPages = 6;
+
+    function navigateTo(pageNum) {
+      if (pageNum < 1 || pageNum > totalPages) return;
+      currentPage = pageNum;
+
+      document.querySelectorAll('.page-section').forEach((sec) => {
+        sec.classList.remove('active');
+      });
+      const target = document.getElementById(`page-${pageNum}`);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const isCurrent = Number(btn.dataset.nav) === pageNum;
+        btn.className = isCurrent
+          ? 'nav-btn px-3 py-2 rounded-xl text-xs font-bold bg-bamboo-800 text-linen shadow-sm transition'
+          : 'nav-btn px-3 py-2 rounded-xl text-xs font-semibold text-charcoal/80 hover:bg-bamboo-100 hover:text-bamboo-900 transition';
+      });
+
+      document.querySelectorAll('.mobile-nav-btn').forEach((btn) => {
+        const isCurrent = Number(btn.dataset.nav) === pageNum;
+        btn.className = isCurrent
+          ? 'mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-bold bg-bamboo-800 text-linen transition'
+          : 'mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-charcoal/85 hover:bg-bamboo-100 transition';
+      });
+
+      document.getElementById('mobileMenu').classList.add('hidden');
+      document.getElementById('pageIndicator').textContent = `Page ${pageNum} of ${totalPages}`;
+      document.getElementById('prevPageBtn').disabled = pageNum === 1;
+      document.getElementById('nextPageBtn').disabled = pageNum === totalPages;
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function stepPage(delta) {
+      navigateTo(currentPage + delta);
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    function toggleReferencesModal(show) {
+      const modal = document.getElementById('referencesModal');
+      if (show) modal.classList.remove('hidden');
+      else modal.classList.add('hidden');
+    }
+
+    // Page 2 Filter
+    function setInfluenceFilter(mode) {
+      const preCard = document.getElementById('card-precolonial');
+      const colCard = document.getElementById('card-colonial');
+      const grid = document.getElementById('influence-grid');
+
+      const btns = {
+        both: document.getElementById('tab-both'),
+        pre: document.getElementById('tab-pre'),
+        col: document.getElementById('tab-col'),
+      };
+
+      Object.keys(btns).forEach((key) => {
+        btns[key].className =
+          key === mode
+            ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-bamboo-800 text-linen transition'
+            : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-charcoal/75 hover:text-bamboo-900 transition';
+      });
+
+      if (mode === 'both') {
+        preCard.classList.remove('hidden');
+        colCard.classList.remove('hidden');
+        grid.classList.add('md:grid-cols-2');
+      } else if (mode === 'pre') {
+        preCard.classList.remove('hidden');
+        colCard.classList.add('hidden');
+        grid.classList.remove('md:grid-cols-2');
+      } else if (mode === 'col') {
+        preCard.classList.add('hidden');
+        colCard.classList.remove('hidden');
+        grid.classList.remove('md:grid-cols-2');
+      }
+    }
+
+    // Page 2 Rhythm Simulator
+    let rhythmTimer = null;
+    let currentBeat = 0;
+
+    function toggleRhythmSim() {
+      const btn = document.getElementById('beatToggleBtn');
+      if (rhythmTimer) {
+        clearInterval(rhythmTimer);
+        rhythmTimer = null;
+        currentBeat = 0;
+        btn.textContent = 'Start Rhythm';
+        resetRhythmVisuals();
+      } else {
+        btn.textContent = 'Stop Rhythm';
+        advanceBeat();
+        rhythmTimer = setInterval(advanceBeat, 520);
+      }
+    }
+
+    function resetRhythmVisuals() {
+      const topPole = document.getElementById('pole-top');
+      const botPole = document.getElementById('pole-bottom');
+      const label = document.getElementById('beat-instruction');
+      topPole.className = 'pole-bar pole-open-top w-full h-3.5 rounded-full bg-palay-500 shadow';
+      botPole.className = 'pole-bar pole-open-bottom w-full h-3.5 rounded-full bg-palay-500 shadow';
+      label.textContent = 'Ready • Press “Start Rhythm”';
+
+      [1, 2, 3].forEach((b) => {
+        const box = document.getElementById(`beat-box-${b}`);
+        box.className = 'p-2.5 rounded-xl bg-bamboo-800 border border-linen/10 transition';
+      });
+    }
+
+    function advanceBeat() {
+      currentBeat = (currentBeat % 3) + 1;
+      const topPole = document.getElementById('pole-top');
+      const botPole = document.getElementById('pole-bottom');
+      const label = document.getElementById('beat-instruction');
+
+      [1, 2, 3].forEach((b) => {
+        const box = document.getElementById(`beat-box-${b}`);
+        if (b === currentBeat) {
+          box.className =
+            b === 3
+              ? 'p-2.5 rounded-xl bg-terracotta-600 border border-linen/40 scale-105 transition'
+              : 'p-2.5 rounded-xl bg-bamboo-700 border border-palay-500 scale-105 transition';
+        } else {
+          box.className = 'p-2.5 rounded-xl bg-bamboo-800 border border-linen/10 opacity-75 transition';
+        }
+      });
+
+      if (currentBeat === 1) {
+        topPole.className = 'pole-bar pole-open-top w-full h-3.5 rounded-full bg-palay-500 shadow';
+        botPole.className = 'pole-bar pole-open-bottom w-full h-3.5 rounded-full bg-palay-500 shadow';
+        label.textContent = 'Beat 1: Poles Open — Right Foot Steps In';
+      } else if (currentBeat === 2) {
+        topPole.className = 'pole-bar pole-open-top w-full h-3.5 rounded-full bg-palay-500 shadow';
+        botPole.className = 'pole-bar pole-open-bottom w-full h-3.5 rounded-full bg-palay-500 shadow';
+        label.textContent = 'Beat 2: Poles Open — Left Foot Steps In';
+      } else {
+        topPole.className = 'pole-bar pole-closed-top w-full h-3.5 rounded-full bg-terracotta-600 shadow';
+        botPole.className = 'pole-bar pole-closed-bottom w-full h-3.5 rounded-full bg-terracotta-600 shadow';
+        label.textContent = 'Beat 3: Poles CLAP — Hop Outside!';
+      }
+    }
+
+    // Page 1 Flashcards
+    const flashcardsData = [
+      {
+        term: 'Tikling (Gallirallus philippensis)',
+        tag: 'Ecological Motif',
+        desc: 'A long-legged rail bird of Philippine wetlands and rice paddies whose agile gait inspired Tinikling narratives (Buot, 2012; Encyclopædia Britannica, n.d.).'
+      },
+      {
+        term: 'Rondalla & 3/4 Meter',
+        tag: 'Hispanic Influence',
+        desc: 'Plucked string ensemble (bandurria, octavina, laud, guitar) and triple-meter cadence introduced during Spanish colonial cultural fusion (NCCA, n.d.; SalsaVida, n.d.).'
+      },
+      {
+        term: 'Agrobiodiversity Landscape',
+        tag: 'Buot (2012)',
+        desc: 'Choreographic reflection of lowland rice paddies, bamboo resources, and native wetland bird habitats in Leyte (Buot, 2012).'
+      }
+    ];
+
+    function renderFlashcards() {
+      const grid = document.getElementById('flashcards-grid');
+      grid.innerHTML = flashcardsData.map((c, i) => `
+        <button type="button" onclick="toggleFlashcard(${i})" class="text-left p-5 rounded-2xl bg-linen border-2 border-bamboo-800/15 hover:border-terracotta-600 transition min-h-[145px] flex flex-col justify-between">
+          <div id="fc-front-${i}" class="space-y-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-terracotta-700">${c.tag}</span>
+            <h4 class="font-display text-lg font-bold text-bamboo-900">${c.term}</h4>
+            <span class="text-xs text-bamboo-700 font-semibold block pt-2">Click to reveal meaning &rarr;</span>
+          </div>
+          <div id="fc-back-${i}" class="hidden space-y-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-bamboo-700">${c.term}</span>
+            <p class="text-xs sm:text-sm text-charcoal/90 leading-relaxed">${c.desc}</p>
+            <span class="text-[11px] text-terracotta-700 font-semibold block pt-1">&circlearrowleft; Click to flip back</span>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function toggleFlashcard(i) {
+      document.getElementById(`fc-front-${i}`).classList.toggle('hidden');
+      document.getElementById(`fc-back-${i}`).classList.toggle('hidden');
+    }
+
+    // Page 3 Timeline
+    const timelineItems = [
+      {
+        era: 'Pre-1565 • Pre-Colonial Roots',
+        title: 'Southeast Asian Agrarian & Ecological Foundations',
+        body: 'Indigenous movement vocabularies and percussive bamboo traditions rooted in Southeast Asian agricultural life and ecological observation (Buot, 2012; City Dance, n.d.; DanceUS, n.d.).'
+      },
+      {
+        era: '1565–1898 • Spanish Colonial Period',
+        title: 'Hispanicization of Music, Attire & Fiesta Contexts',
+        body: 'Integration of 3/4 waltz meter, rondalla plucked string accompaniment, Hispanized folk dress, and oral lore of rural laborers under Spanish colonial rule (NCCA, n.d.; SalsaVida, n.d.; The Culture Trip, n.d.).'
+      },
+      {
+        era: '1900s–1970s • Codification & Global Touring',
+        title: 'Educational Documentation & International Stages',
+        body: 'Folk dance documentation, school physical education integration, and international performances by companies such as Bayanihan brought Tinikling to global audiences (Encyclopædia Britannica, n.d.; PinasCulture, n.d.).'
+      },
+      {
+        era: '2000s–Present • Globalization & Health Science',
+        title: 'Modern Adaptations, Health Research & Safeguarding',
+        body: 'Contemporary fusion, diaspora showcases, physiological validation of aerobic energy expenditure (Heil et al., 2019), and agrobiodiversity analysis (Buot, 2012) guide ethical safeguarding.'
+      }
+    ];
+
+    function selectTimeline(idx) {
+      document.querySelectorAll('.tl-btn').forEach((btn, i) => {
+        btn.className = i === idx
+          ? 'tl-btn text-left p-4 rounded-2xl border-2 border-terracotta-600 bg-terracotta-100/50 transition'
+          : 'tl-btn text-left p-4 rounded-2xl border-2 border-bamboo-800/10 bg-linen hover:border-bamboo-700 transition';
+      });
+      const item = timelineItems[idx];
+      document.getElementById('timeline-content').innerHTML = `
+        <span class="text-xs font-bold uppercase tracking-wider text-terracotta-700">${item.era}</span>
+        <h4 class="font-display text-xl font-bold text-bamboo-900">${item.title}</h4>
+        <p class="text-sm text-charcoal/90 leading-relaxed">${item.body}</p>
+      `;
+    }
+
+    // Page 4 Quiz
+    const quizData = [
+      {
+        q: '1. What agrobiodiversity relationship does Buot (2012) identify in Tinikling?',
+        opts: [
+          'Connections among lowland rice landscapes, bamboo resources, and the native tikling bird',
+          'Deep-sea coral reef harvesting in northern Luzon'
+        ],
+        correct: 0,
+        exp: 'Buot (2012) analyzes Tinikling as a movement portrayal of a Philippine agrobiodiversity landscape.'
+      },
+      {
+        q: '2. What did Heil et al. (2019) find regarding Tinikling and physical health?',
+        opts: [
+          'Tinikling provides moderate-to-vigorous aerobic energy expenditure',
+          'Tinikling has no measurable cardiovascular demand'
+        ],
+        correct: 0,
+        exp: 'Heil et al. (2019) demonstrated that Tinikling elicits moderate-to-vigorous physical activity (MVPA), supporting UN SDG 3.'
+      }
+    ];
+
+    let quizAnswers = new Array(quizData.length).fill(null);
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = quizData.map((item, qIdx) => `
+        <div class="p-5 rounded-2xl bg-linen border border-bamboo-800/15 space-y-2.5">
+          <p class="font-semibold text-bamboo-900 text-sm sm:text-base">${item.q}</p>
+          <div class="space-y-2">
+            ${item.opts.map((opt, oIdx) => {
+              const answered = quizAnswers[qIdx] !== null;
+              let cls = 'bg-white border-bamboo-800/15 text-charcoal hover:border-bamboo-700';
+              if (answered) {
+                if (oIdx === item.correct) cls = 'bg-bamboo-800 border-bamboo-900 text-linen font-semibold';
+                else if (oIdx === quizAnswers[qIdx]) cls = 'bg-terracotta-600 border-terracotta-700 text-linen';
+              }
+              return `<button type="button" onclick="answerQuiz(${qIdx},${oIdx})" ${answered ? 'disabled' : ''} class="w-full text-left p-3 rounded-xl border text-xs sm:text-sm transition ${cls}">${opt}</button>`;
+            }).join('')}
+          </div>
+          ${quizAnswers[qIdx] !== null ? `<p class="text-xs text-bamboo-900 bg-bamboo-100 p-3 rounded-xl"><strong>Explanation:</strong> ${item.exp}</p>` : ''}
+        </div>
+      `).join('');
+
+      if (quizAnswers.every((a) => a !== null)) {
+        const score = quizAnswers.reduce((s, a, i) => s + (a === quizData[i].correct ? 1 : 0), 0);
+        document.getElementById('quiz-score-text').textContent = `Score: ${score} / ${quizData.length}`;
+        document.getElementById('quiz-score-banner').classList.remove('hidden');
+      }
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      if (quizAnswers[qIdx] !== null) return;
+      quizAnswers[qIdx] = oIdx;
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      quizAnswers = new Array(quizData.length).fill(null);
+      document.getElementById('quiz-score-banner').classList.add('hidden');
+      renderQuiz();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      navigateTo(1);
+      renderFlashcards();
+      selectTimeline(0);
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>
